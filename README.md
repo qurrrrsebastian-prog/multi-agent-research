@@ -1,85 +1,33 @@
-# Project #15 — Multi-Agent Research System
+# Multi-Agent Research
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" />
-  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=chainlink&logoColor=white" />
-  <img src="https://img.shields.io/badge/Gemini%20API-4285F4?style=flat&logo=google&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat" />
-</p>
+Three AI agents work in sequence. The researcher lists key points, the writer turns them into a report, and the editor polishes it.
 
-> Pipeline 3 AI agents: Researcher → Writer → Editor. Riset otomatis dari topik ke artikel final yang terstruktur.
+A learning project from June 2026, built with AI assistance.
 
----
+## What it does
 
-## Demo Langsung
+- Shows the progress, prompt, output and time of each step.
+- Keeps a history of past runs.
+- Exports to Markdown, text or JSON.
 
-[![Deploy to Streamlit Cloud](https://img.shields.io/badge/Deploy-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://share.streamlit.io/deploy?repository=qurrrrsebastian-prog/multi-agent-research)
+## Good to know
 
-**Tech Stack:** `LangChain` · `Google Gemini API` · `Multi-Agent Pipeline` · `Streamlit`
+The researcher does not search the web. It answers from what the model already knows, so check every fact before using the result.
 
----
+## Run it
 
-## Fitur
-
-| Fitur | Status |
-|-------|--------|
-| 3-agent sequential pipeline | ✅ |
-| Researcher: data gathering | ✅ |
-| Writer: drafting content | ✅ |
-| Editor: final polish | ✅ |
-| Export hasil (Markdown/TXT) | ✅ |
-| Progress tracking real-time | ✅ |
-| Tema gelap AVA purple | ✅ |
-
----
-
-## Cara Menjalankan
+The AI features need a free [Groq](https://console.groq.com) API key in `GROQ_API_KEY`.
 
 ```bash
 git clone https://github.com/qurrrrsebastian-prog/multi-agent-research.git
 cd multi-agent-research
 pip install -r requirements.txt
-$env:GEMINI_API_KEY="your_api_key_here"
+export GROQ_API_KEY="your_key"   # PowerShell: $env:GROQ_API_KEY="your_key"
 streamlit run app.py
 ```
 
-## Deploy ke Streamlit Cloud (GRATIS)
+## Built with
 
-1. [share.streamlit.io](https://share.streamlit.io) → Login GitHub
-2. **New app** → Pilih repo ini
-3. Tambahkan secret: `GEMINI_API_KEY`
-4. **Deploy**
+Python, Streamlit, Groq (Llama 3.3 70B), LangChain, SQLite
 
----
-
-## Arsitektur Agent
-
-```
-User Input (Topik)
-    ↓
-┌─────────────┐   ┌──────────────┐   ┌───────────┐
-│  Researcher  │ → │   Writer     │ → │  Editor   │
-│ (Data hunt)  │   │ (Drafting)   │   │ (Polish)  │
-└─────────────┘   └──────────────┘   └───────────┘
-                                          ↓
-                                    Final Output
-```
-
----
-
-## Struktur Project
-
-```
-multi-agent-research/
-├── app.py              # Main Streamlit app
-├── requirements.txt    # Dependencies
-├── .streamlit/
-│   └── config.toml    # AVA purple branding
-├── .gitignore
-└── LICENSE            # MIT License
-```
-
----
-
-**Dibuat oleh:** [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
+MIT License · [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
